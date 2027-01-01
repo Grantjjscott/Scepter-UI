@@ -33,15 +33,17 @@
   }
 
   .sw-theme :where(.atlas-modal[open],.atlas-combobox-panel:not([hidden]),.atlas-sheet-content:not([hidden])),
+  .sw-theme [data-motion="overlay"]:not([hidden],[popover],dialog),
+  .sw-theme dialog[data-motion="overlay"][open],
   .sw-theme details[open] > [data-motion="menu"] {
     animation: sw-motion-enter var(--sw-motion-overlay) var(--sw-motion-ease);
   }
 
-  .sw-theme :where(.atlas-accent-panel,.atlas-thumbnail-list):popover-open {
+  .sw-theme :where(.atlas-accent-panel,.atlas-thumbnail-list,[data-motion="overlay"]):popover-open {
     animation: sw-motion-enter var(--sw-motion-overlay) var(--sw-motion-ease);
   }
 
-  .sw-theme .atlas-modal[open]::backdrop {
+  .sw-theme :is(.atlas-modal,dialog[data-motion="overlay"])[open]::backdrop {
     animation: sw-motion-backdrop var(--sw-motion-overlay) ease-out;
   }
 

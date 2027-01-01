@@ -8,6 +8,8 @@ The Atlas Character Creator is the reference for the [Scepter product design lan
 
 Run `npm ci` and `npm start`, then open [the toolbox](http://127.0.0.1:8820/toolbox.html). The page also works from any HTTP server rooted at `public/`. Search for a component, switch states, reset the specimen, and open Usage for a code example. The toolbar supports light and dark themes, personalized accents, and standard or minimal controls.
 
+Use the [Motion specimen](http://127.0.0.1:8820/toolbox.html?component=motion) to compare forward and back view changes, open a modal, and replay the motion at a slower speed.
+
 ## Use in an app
 
 Install `@scepter/ui` from an exact [Scepter UI Git revision](https://github.com/Grantjjscott/Scepter-UI) and commit the resulting lockfile. Resolve `@scepter/ui/scepter.css` to locate the package’s browser directory. Serve that directory at `/scepter-ui/` and use its relative module and font URLs as shipped. A bundler can also resolve subpaths such as `@scepter/ui/inputs.mjs`.

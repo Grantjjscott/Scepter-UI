@@ -4,7 +4,11 @@ Scepter UI owns reusable web controls, typography, themes, and the browser toolb
 
 Atlas Character Creator (`/create`) is the design reference across the Scepter ecosystem. Use the [design guide](docs/design-language.md) when building a full screen or updating shared controls. Use the minimal treatment as the starting point for product screens and keep the other supported treatments available in the toolbox. Review the composition in an actual product route as well as in the toolbox.
 
-Use the shared motion rules in `public/motion.css` for component feedback and view entry. Verify keyboard, touch, and reduced-motion behavior in the Motion toolbox specimen.
+## Shared Scepter motion
+
+- Use the motion styles from the pinned `@scepter/ui` package. Standard timing is 100 ms for control feedback, 220 ms for overlays, and 300 ms for view changes. Set `data-motion="view"` on an entering view and use `data-motion-direction="forward"` or `"back"` for ordered navigation.
+- Use shared overlay entrances and shorter travel on phones. Keep clicks, focus, dismissal, sliders, gestures, and 3D rendering responsive. Respect `prefers-reduced-motion` so the same actions work immediately.
+- Check the Motion specimen and the affected app flows on desktop and phone. Verify keyboard and touch input, Escape dismissal, focus return, and reduced motion.
 
 ## Source and review workflow
 

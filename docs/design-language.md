@@ -25,7 +25,7 @@ Use Atlas Character Creator (`/create`) as the design reference for Scepter prod
 Scepter UI applies shared motion from `scepter.css`. Review it in the [Motion specimen](public/toolbox.html?component=motion) alongside the modal, Appearance menu, and bottom sheet controls.
 
 - Interaction feedback uses 100 ms. Dialogs and menus use a 220 ms entrance. Views use a 300 ms entrance with `data-motion="view"`. Set `data-motion-direction="forward"` or `"back"` when switching between ordered views.
-- Use `data-motion="menu"` on the panel inside a native `details` disclosure when it acts as a menu. Shared dialogs, Appearance, thumbnail pickers, searchable selects, and sheet contents already use the same entrance.
+- Use `data-motion="menu"` on the panel inside a native `details` disclosure when it acts as a menu. Shared dialogs, Appearance, thumbnail pickers, searchable selects, and sheet contents already use the same entrance. Use `data-motion="overlay"` for app-owned panels, native dialogs, and popovers.
 - Use 18 px of travel for a view and 10 px for an overlay. Reduce that to 10 px and 6 px on small or touch screens. Let native controls handle focus, visibility, and dismissal immediately. Avoid motion on dragged controls, the body viewer, or every row in a list.
 - Respect the operating system's reduced-motion preference. All shared motion is restricted to `prefers-reduced-motion: no-preference`.
 
