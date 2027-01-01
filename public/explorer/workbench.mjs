@@ -8,6 +8,7 @@ import { renderCheckInCard, renderProgressCarousel } from './progress-cards.mjs'
 import { checkInColumns, checkInRows } from './check-in-data.mjs';
 import { createComparisonGraph, createCompositionGraph, createWeightGraph } from './graph-examples.mjs';
 import { renderModalExample } from './modal-examples.mjs';
+import { renderMotionExample } from './motion-examples.mjs';
 import { creatorExamples as sharedCreatorExamples } from './creator-examples.mjs';
 import { createAccentPicker } from '../accent-picker.mjs';
 
@@ -262,37 +263,13 @@ const sharedComponents = [
   },
   {
     id:'motion', group:'Actions and feedback', symbol:'↗', name:'Motion',
-    description:'Preview movement when opening a form, showing a panel, or pressing a primary action.',
-    states:['View','Modal'], initialState:'View', value:'Ready', reset:false,
-    detail:'Use the view entry on a content region. Dialogs and shared overlays animate automatically. Turn on reduced motion in your system to compare.',
-    code:'<section data-motion="view">…</section>',
+    description:'Switch between Overview and Check-ins to compare forward and back motion.',
+    states:['View','Modal'], initialState:'View', value:'Overview', reset:false,
+    detail:'Try Slow preview to see the timing. Reduced motion keeps the same controls and switches views immediately.',
+    code:'<section data-motion="view" data-motion-direction="forward">…</section>',
     stateCode:{Modal:'createModal({ id, title, content, actions, initialFocus })'},
     stateValues:{Modal:'Closed'},
-    render(context) {
-      if (context.state === 'Modal') return renderModalExample({...context,state:'Form'});
-      const demo = document.createElement('div');
-      const replay = document.createElement('button');
-      replay.type = 'button';
-      replay.className = 'sw-primary';
-      replay.textContent = 'Replay view entry';
-      const stage = document.createElement('div');
-      const show = () => {
-        const panel = document.createElement('article');
-        panel.className = 'demo-status';
-        panel.dataset.motion = 'view';
-        const title = document.createElement('strong');
-        title.textContent = 'Progress';
-        const description = document.createElement('p');
-        description.textContent = 'Your check-in is ready to review.';
-        panel.append(title,description);
-        stage.replaceChildren(panel);
-        context.report('View shown');
-      };
-      replay.addEventListener('click',show);
-      demo.append(replay,stage);
-      show();
-      return demo;
-    }
+    render:renderMotionExample
   },
   {
     id: 'modal', group: 'Actions and feedback', symbol: '▣', name: 'Modal',

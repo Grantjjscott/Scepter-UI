@@ -1,14 +1,18 @@
 /* Shared movement follows the system preference while native controls own state and focus. */
 .sw-theme {
   --sw-motion-feedback: 100ms;
-  --sw-motion-overlay: 160ms;
-  --sw-motion-view: 200ms;
-  --sw-motion-distance: 6px;
-  --sw-motion-ease: cubic-bezier(.2,.65,.3,1);
+  --sw-motion-overlay: 220ms;
+  --sw-motion-view: 300ms;
+  --sw-motion-overlay-distance: 10px;
+  --sw-motion-view-distance: 18px;
+  --sw-motion-ease: cubic-bezier(.22,.62,.25,1);
 }
 
 @media (max-width: 640px), (pointer: coarse) {
-  .sw-theme { --sw-motion-distance: 3px; }
+  .sw-theme {
+    --sw-motion-overlay-distance: 6px;
+    --sw-motion-view-distance: 10px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -43,12 +47,31 @@
 
   .sw-theme [data-motion="view"]:not([hidden]),
   .sw-theme .sw-view-enter {
-    animation: sw-motion-enter var(--sw-motion-view) var(--sw-motion-ease);
+    animation: sw-motion-view-in var(--sw-motion-view) var(--sw-motion-ease);
   }
 }
 
 @keyframes sw-motion-enter {
-  from { opacity: .58; translate: 0 var(--sw-motion-distance); }
+  from { opacity: .38; translate: 0 var(--sw-motion-overlay-distance); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* View changes can follow the order of the navigation without moving layout. */
+.sw-theme [data-motion-direction="forward"] {
+  --sw-motion-inline: var(--sw-motion-view-distance);
+  --sw-motion-block: 0px;
+}
+
+.sw-theme [data-motion-direction="back"] {
+  --sw-motion-inline: calc(-1 * var(--sw-motion-view-distance));
+  --sw-motion-block: 0px;
+}
+
+@keyframes sw-motion-view-in {
+  from {
+    opacity: .2;
+    translate: var(--sw-motion-inline, 0px) var(--sw-motion-block, var(--sw-motion-view-distance));
+  }
   to { opacity: 1; translate: 0 0; }
 }
 
