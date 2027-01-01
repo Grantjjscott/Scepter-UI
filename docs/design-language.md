@@ -20,6 +20,15 @@ Use Atlas Character Creator (`/create`) as the design reference for Scepter prod
 - Pair direct manipulation with precise entry when an adjustment needs both. Retain clear labels, visible focus, and at least 44 px targets for the main touch actions. Make the next action reachable while fields scroll.
 - Review each full-screen composition at desktop and phone widths in both themes. Check the current and selected states, the default and personalized accents, keyboard dismissal and focus return for overlays, and visible content while advanced controls are closed.
 
+## Motion
+
+Scepter UI applies shared motion from `scepter.css`. Review it in the [Motion specimen](public/toolbox.html?component=motion) alongside the modal, Appearance menu, and bottom sheet controls.
+
+- Interaction feedback uses 100 ms. Dialogs, anchored menus, and revealed controls use a 160 ms entrance. Main content views can opt in to a 200 ms entrance with `data-motion="view"`.
+- Use `data-motion="menu"` on the panel inside a native `details` disclosure when it acts as a menu. Shared dialogs, Appearance, thumbnail pickers, searchable selects, and sheet contents already use the same entrance.
+- Move a few pixels at most and travel less on small or touch screens. Let native controls handle focus, visibility, and dismissal immediately. Avoid motion on dragged controls, the body viewer, or every row in a list.
+- Respect the operating system's reduced-motion preference. All shared motion is restricted to `prefers-reduced-motion: no-preference`.
+
 ## Shared UI and product composition
 
 Implement reusable fields, choices, overlays, typography, and theme behavior in Scepter UI. Compose them in each product around that product’s main task. In Nutrition, the main task may be logging or reviewing meals. The Creator’s spatial split and camera controls apply to workspaces where a visual preview needs them.

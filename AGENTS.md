@@ -4,6 +4,8 @@ Scepter UI owns reusable web controls, typography, themes, and the browser toolb
 
 Atlas Character Creator (`/create`) is the design reference across the Scepter ecosystem. Use the [design guide](docs/design-language.md) when building a full screen or updating shared controls. Use the minimal treatment as the starting point for product screens and keep the other supported treatments available in the toolbox. Review the composition in an actual product route as well as in the toolbox.
 
+Use the shared motion rules in `public/motion.css` for component feedback and view entry. Verify keyboard, touch, and reduced-motion behavior in the Motion toolbox specimen.
+
 ## Source and review workflow
 
 Use Scepter Assets `Scepter/Icons/SVG/Asset 2.svg` for the full Scepter Wellness logo and `Asset 4.svg` for its standalone emblem. Preserve the open center of the torch handle in both.

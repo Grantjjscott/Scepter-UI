@@ -1,6 +1,6 @@
 {
   "name": "@scepter/ui",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Shared Scepter web components, themes, fonts, and interactive toolbox.",
   "private": true,
   "type": "module",

@@ -261,6 +261,40 @@ const sharedComponents = [
     }
   },
   {
+    id:'motion', group:'Actions and feedback', symbol:'↗', name:'Motion',
+    description:'Preview movement when opening a form, showing a panel, or pressing a primary action.',
+    states:['View','Modal'], initialState:'View', value:'Ready', reset:false,
+    detail:'Use the view entry on a content region. Dialogs and shared overlays animate automatically. Turn on reduced motion in your system to compare.',
+    code:'<section data-motion="view">…</section>',
+    stateCode:{Modal:'createModal({ id, title, content, actions, initialFocus })'},
+    stateValues:{Modal:'Closed'},
+    render(context) {
+      if (context.state === 'Modal') return renderModalExample({...context,state:'Form'});
+      const demo = document.createElement('div');
+      const replay = document.createElement('button');
+      replay.type = 'button';
+      replay.className = 'sw-primary';
+      replay.textContent = 'Replay view entry';
+      const stage = document.createElement('div');
+      const show = () => {
+        const panel = document.createElement('article');
+        panel.className = 'demo-status';
+        panel.dataset.motion = 'view';
+        const title = document.createElement('strong');
+        title.textContent = 'Progress';
+        const description = document.createElement('p');
+        description.textContent = 'Your check-in is ready to review.';
+        panel.append(title,description);
+        stage.replaceChildren(panel);
+        context.report('View shown');
+      };
+      replay.addEventListener('click',show);
+      demo.append(replay,stage);
+      show();
+      return demo;
+    }
+  },
+  {
     id: 'modal', group: 'Actions and feedback', symbol: '▣', name: 'Modal',
     description: 'Open a focused form or ask for confirmation before a change.',
     states: ['Form', 'Confirmation'], initialState: 'Form', value: 'Closed',

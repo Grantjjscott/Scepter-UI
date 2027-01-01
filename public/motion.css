@@ -1,0 +1,58 @@
+/* Shared movement follows the system preference while native controls own state and focus. */
+.sw-theme {
+  --sw-motion-feedback: 100ms;
+  --sw-motion-overlay: 160ms;
+  --sw-motion-view: 200ms;
+  --sw-motion-distance: 6px;
+  --sw-motion-ease: cubic-bezier(.2,.65,.3,1);
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .sw-theme { --sw-motion-distance: 3px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sw-theme :where(button,.sw-button,select,.atlas-field-control input,.atlas-field-control textarea),
+  .sw-theme :where(.atlas-choice-options label > span) {
+    transition: background-color var(--sw-motion-feedback) ease-out,
+      border-color var(--sw-motion-feedback) ease-out, color var(--sw-motion-feedback) ease-out;
+  }
+
+  .sw-theme :where(.sw-primary:not([disabled]):not([aria-disabled=true])) {
+    transition-property: background-color, border-color, color, translate;
+    transition-duration: var(--sw-motion-feedback);
+    transition-timing-function: var(--sw-motion-ease);
+  }
+
+  .sw-theme :where(.sw-primary:not([disabled]):not([aria-disabled=true])):active {
+    translate: 0 1px;
+  }
+
+  .sw-theme :where(.atlas-modal[open],.atlas-combobox-panel:not([hidden]),.atlas-sheet-content:not([hidden])),
+  .sw-theme details[open] > [data-motion="menu"] {
+    animation: sw-motion-enter var(--sw-motion-overlay) var(--sw-motion-ease);
+  }
+
+  .sw-theme :where(.atlas-accent-panel,.atlas-thumbnail-list):popover-open {
+    animation: sw-motion-enter var(--sw-motion-overlay) var(--sw-motion-ease);
+  }
+
+  .sw-theme .atlas-modal[open]::backdrop {
+    animation: sw-motion-backdrop var(--sw-motion-overlay) ease-out;
+  }
+
+  .sw-theme [data-motion="view"]:not([hidden]),
+  .sw-theme .sw-view-enter {
+    animation: sw-motion-enter var(--sw-motion-view) var(--sw-motion-ease);
+  }
+}
+
+@keyframes sw-motion-enter {
+  from { opacity: .58; translate: 0 var(--sw-motion-distance); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes sw-motion-backdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
