@@ -2,6 +2,8 @@
 
 Shared browser components and themes for Scepter Atlas and Scepter Nutrition. The package includes forms, selection and creator controls, overlays, cards, carousels, tables, graphs, and the typography and color tokens they use.
 
+The Atlas Character Creator is the reference for the [Scepter product design language](docs/design-language.md).
+
 ## Explore the toolbox
 
 Run `npm ci` and `npm start`, then open [the toolbox](http://127.0.0.1:8820/toolbox.html). The page also works from any HTTP server rooted at `public/`. Search for a component, switch states, reset the specimen, and open Usage for a code example. The toolbar supports light and dark themes, personalized accents, and standard or minimal controls.

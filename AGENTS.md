@@ -2,6 +2,8 @@
 
 Scepter UI owns reusable web controls, typography, themes, and the browser toolbox for Scepter Atlas and Scepter Nutrition. Consumers own product navigation, layout, domain state, data access, and feature-specific UI compositions.
 
+Atlas Character Creator (`/create`) is the design reference across the Scepter ecosystem. Use the [design guide](docs/design-language.md) when building a full screen or updating shared controls. Use the minimal treatment as the starting point for product screens and keep the other supported treatments available in the toolbox. Review the composition in an actual product route as well as in the toolbox.
+
 ## Source and review workflow
 
 - Follow the [Scepter Assets working conventions](https://github.com/Grantjjscott/Scepter-Assets) for source ownership, provenance, review, and release. Use its [brand guidelines](https://github.com/Grantjjscott/Scepter-Assets/blob/main/guidelines-and-processes/scepter-brand-guidelines.md) for official artwork, colors, and typography. Record the upstream revision and applicable notices for imported assets. Leave brand originals in their owning repository.
