@@ -18,11 +18,11 @@ See the [component guide](docs/components.md), [graph guide](docs/graphs.md), an
 
 ## Scepter Wellness logo
 
-Open [Brand in the toolbox](http://127.0.0.1:8820/toolbox.html?component=logo) to switch between the full logo and the emblem. The package exports both as SVGs from version 1.1.0.
+Open [Brand in the toolbox](http://127.0.0.1:8820/toolbox.html?component=logo) to switch between the full logo and the emblem. Use version 1.1.1 or newer for the approved hollow torch in both SVGs.
 
 | Package path | Artwork in Scepter Assets |
 | --- | --- |
-| `@scepter/ui/assets/scepter-wellness.svg` | `Scepter/Icons/SVG/Scepter Wellness SVG.svg` |
+| `@scepter/ui/assets/scepter-wellness.svg` | `Scepter/Icons/SVG/Asset 2.svg` |
 | `@scepter/ui/assets/scepter-emblem.svg` | `Scepter/Icons/SVG/Asset 4.svg` |
 
 Use an image on a light surface, including in dark mode. Set one dimension to preserve the aspect ratio. Use `alt=""` when nearby text already names the brand.

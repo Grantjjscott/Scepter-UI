@@ -6,6 +6,8 @@ Atlas Character Creator (`/create`) is the design reference across the Scepter e
 
 ## Source and review workflow
 
+Use Scepter Assets `Scepter/Icons/SVG/Asset 2.svg` for the full Scepter Wellness logo and `Asset 4.svg` for its standalone emblem. Preserve the open center of the torch handle in both.
+
 - Follow the [Scepter Assets working conventions](https://github.com/Grantjjscott/Scepter-Assets) for source ownership, provenance, review, and release. Use its [brand guidelines](https://github.com/Grantjjscott/Scepter-Assets/blob/main/guidelines-and-processes/scepter-brand-guidelines.md) for official artwork, colors, and typography. Record the upstream revision and applicable notices for imported assets. Leave brand originals in their owning repository.
 - Fetch the integration ref and inspect the worktree before branching. Use a task branch and stage focused changes. Keep shared component source in `public/` and use synthetic examples in `public/explorer/`. Keep app data, account state, private artwork, and generated review outputs outside the package.
 - Add or update a toolbox specimen for reusable interaction changes. Review light and dark modes, the standard and minimal variants, and applicable accent colors at desktop and phone widths. Check native semantics, keyboard and touch input, and focus return after dismissal. Record the checked consumer paths and any gaps in the review.
