@@ -16,6 +16,23 @@ Load `scepter.css`, `theme.css`, and the stylesheet for each component used in t
 
 See the [component guide](docs/components.md), [graph guide](docs/graphs.md), and [review workflow](AGENTS.md).
 
+## Scepter Wellness logo
+
+Open [Brand in the toolbox](http://127.0.0.1:8820/toolbox.html?component=logo) to switch between the full logo and the emblem. The package exports both as SVGs from version 1.1.0.
+
+| Package path | Artwork in Scepter Assets |
+| --- | --- |
+| `@scepter/ui/assets/scepter-wellness.svg` | `Scepter/Icons/SVG/Scepter Wellness SVG.svg` |
+| `@scepter/ui/assets/scepter-emblem.svg` | `Scepter/Icons/SVG/Asset 4.svg` |
+
+Use an image on a light surface, including in dark mode. Set one dimension to preserve the aspect ratio. Use `alt=""` when nearby text already names the brand.
+
+```html
+<img src="/scepter-ui/assets/scepter-wellness.svg" alt="Scepter Wellness" height="56">
+```
+
+The supplied files match [Scepter Assets at 691f356](https://github.com/Grantjjscott/Scepter-Assets/tree/691f356a8dcfac3265f0b7f0cba5f9692b158025/Scepter/Icons/SVG) byte for byte. Keep original artwork in Scepter Assets and refresh the package copies from that source.
+
 ## Provenance
 
 The initial components, themes, and synthetic specimens were extracted from Atlas commit `4a1e5e223939375500d4c3b39c45a2bdc0d53818`. The Atlas foundation styles trace back to KingsmakerMeshSystem commit `d7d779ddba1606831edc4d68599ded3ddf6305fa`. The package includes the Inter and Oswald font notices alongside their WOFF2 files in `public/assets/`. The toolbox mannequin is the illustrative Atlas preview asset from the same extraction.

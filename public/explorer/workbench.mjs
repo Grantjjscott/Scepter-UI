@@ -29,6 +29,21 @@ const visibility = [
 ];
 const sharedComponents = [
   {
+    id: 'logo', group: 'Brand', symbol: 'S', name: 'Scepter Wellness logo',
+    description: 'Compare the full logo and the standalone crown and torch emblem.',
+    states: ['Full logo', 'Emblem'], initialState: 'Full logo', reset: false,
+    value: 'scepter-wellness.svg', stateValues: { Emblem: 'scepter-emblem.svg' },
+    detail: 'Keep the original proportions and colors on a light surface. Use an empty alt attribute when adjacent text already names the brand.',
+    code: '<img src="/scepter-ui/assets/scepter-wellness.svg" alt="Scepter Wellness" height="56">',
+    stateCode: { Emblem: '<img src="/scepter-ui/assets/scepter-emblem.svg" alt="Scepter Wellness" height="40">' },
+    render: ({ value }) => {
+      const image = document.createElement('img');
+      image.src = new URL('../assets/' + value, import.meta.url).href;
+      image.alt = 'Scepter Wellness';
+      return image;
+    }
+  },
+  {
     id: 'number', group: 'Fields', symbol: '12', name: 'Number field',
     description: 'Type a measurement or adjust it using the minus and plus buttons.',
     states: ['Default', 'Error', 'Disabled'], value: '178', stateValues: { Error: '350' }, unit: ' cm',

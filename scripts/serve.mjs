@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const directory = fileURLToPath(new URL('../public/', import.meta.url));
 const types = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
-  '.woff2': 'font/woff2', '.png': 'image/png', '.txt': 'text/plain'
+  '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml', '.txt': 'text/plain'
 };
 const port = Number(process.env.PORT || 8820);
 
