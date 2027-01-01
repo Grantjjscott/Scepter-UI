@@ -1,0 +1,110 @@
+/* Apply a palette only to the opted-in theme. Keep validation and series
+   colors independent from personal accent choices. */
+:root .sw-theme[data-accent] {
+  --sw-accent: var(--atlas-light-accent);
+  --sw-gold: var(--sw-accent);
+  --sw-hover: color-mix(in srgb, var(--sw-accent) 85%, black);
+  --atlas-selected: color-mix(in srgb, var(--sw-accent) 10%, var(--atlas-panel));
+  --atlas-selected-ink: var(--sw-accent);
+  --atlas-selected-line: color-mix(in srgb, var(--sw-accent) 35%, var(--atlas-panel));
+  --atlas-brand-line: var(--sw-accent);
+  --atlas-slider-track: var(--sw-field-border);
+}
+:root[data-theme=dark] .sw-theme[data-accent] {
+  --sw-accent: var(--atlas-dark-accent);
+  --sw-hover: color-mix(in srgb, var(--sw-accent) 85%, white);
+}
+.sw-theme[data-accent] .atlas-choice input[type=radio] { accent-color: var(--sw-accent); }
+.sw-theme[data-accent] .atlas-choice--segments input:checked + span,
+.sw-theme[data-accent] .atlas-combobox-option[data-committed=true]::after { color: var(--sw-accent); }
+.sw-theme[data-accent] .atlas-toggle--switch input:checked { background: var(--sw-accent); border-color: transparent; }
+
+:root[data-theme=light] .sw-theme[data-accent=charcoal] {
+  --atlas-background: #fff;
+  --atlas-canvas: #fff;
+  --atlas-panel: #fff;
+  --sw-ink: var(--sw-charcoal);
+  --sw-ivory: #f0f2f4;
+  --sw-tint: #f6f7f8;
+  --sw-muted: #56606a;
+  --sw-line: #e2e5e8;
+  --sw-field-border: #78828c;
+}
+
+.sw-theme .atlas-accent-trigger {
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: .6rem;
+  gap: .55rem;
+  font-size: .8rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--sw-ink);
+}
+.atlas-accent-dot {
+  width: .9rem;
+  height: .9rem;
+  border-radius: 50%;
+  background: var(--sw-accent);
+  outline: 1px solid var(--sw-line);
+  outline-offset: 2px;
+}
+.atlas-accent-panel {
+  --width: min(21rem, 100vw - 1rem);
+  position: fixed;
+  inset: auto;
+  left: clamp(.5rem, var(--anchor) - var(--width) / 2, 100vw - var(--width) - .5rem);
+  margin: 0;
+  width: var(--width);
+  padding: .85rem .65rem .65rem;
+  border: 1px solid var(--sw-line);
+  border-radius: .75rem;
+  box-shadow: 0 .5rem 1.75rem var(--atlas-control-shadow);
+  background: var(--atlas-panel);
+  color: var(--sw-ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.atlas-accent-panel legend { margin-inline-start: .4rem; }
+.atlas-accent-panel .atlas-choice-options { grid-template-columns: repeat(4, minmax(0,1fr)); gap: .35rem .12rem; }
+.atlas-accent-panel label { position: relative; }
+.atlas-accent-panel input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.atlas-accent-panel label > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  width: 100%;
+  min-height: 4.25rem;
+  padding-block: .4rem;
+  border-radius: .45rem;
+  font-size: .71rem;
+  font-weight: 500;
+}
+.atlas-accent-panel label > span::before {
+  content: '';
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px #8885;
+}
+.atlas-accent-panel label:hover span { background: var(--sw-tint); }
+.atlas-accent-panel input:checked + span { color: var(--sw-accent); background: var(--atlas-selected); }
+.atlas-accent-panel input:checked + span::before { outline: 1.5px solid currentColor; outline-offset: 2px; }
+.atlas-accent-panel input:focus-visible + span { outline: 2px solid var(--sw-accent); outline-offset: -1px; }
+.atlas-accent-light { grid-column: 1 / -1; padding-top: .45rem; border-top: 1px solid var(--sw-line); }
+.atlas-accent-panel .atlas-accent-light > span {
+  flex-direction: row;
+  justify-content: start;
+  gap: .85rem;
+  padding-inline: .8rem;
+  font-size: .8rem;
+  min-height: 44px;
+}
+.atlas-accent-light small { margin-inline-start: auto; color: var(--sw-muted); font-size: .72rem; }
+@media (forced-colors: active) {
+  .atlas-accent-panel input:checked + span { outline: 2px solid Highlight; }
+}

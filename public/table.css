@@ -1,0 +1,13 @@
+.atlas-table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--sw-line); border-radius: var(--sw-radius); }
+.atlas-table-scroll:focus-visible { outline: 2px solid var(--sw-gold); outline-offset: 3px; }
+.atlas-table { width: 100%; border-collapse: separate; border-spacing: 0; color: var(--sw-ink); font-size: .82rem; }
+.atlas-table caption { padding: .85rem .9rem; border-block-end: 1px solid var(--sw-line); font-weight: 700; text-align: start; }
+.atlas-table :is(th, td) { padding: .65rem .9rem; text-align: start; }
+.atlas-table thead th { background: var(--sw-tint); color: var(--sw-muted); font-size: .75rem; font-weight: 650; white-space: nowrap; }
+.atlas-table tbody th { font-weight: 600; }
+.atlas-table tbody :is(th, td) { border-block-start: 1px solid var(--sw-line); background: var(--sw-white); }
+.atlas-table tbody tr:nth-child(even) > * { background: var(--sw-tint); }
+.atlas-table .atlas-table-row-label:first-child { position: sticky; inset-inline-start: 0; z-index: 1; white-space: nowrap; }
+.atlas-table .atlas-table-numeric { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.atlas-table .atlas-table-empty { padding-block: 1.15rem; color: var(--sw-muted); text-align: center; }
+.atlas-table--compact tbody :is(th, td) { padding-block: .4rem; }

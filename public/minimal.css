@@ -1,0 +1,108 @@
+/* Opt in around a group of controls. Retain native inputs, focus rings,
+   validation and the original hit areas in both Atlas themes. */
+.atlas-minimal {
+  --minimal-fill: color-mix(in srgb, var(--sw-ink) 5%, transparent);
+  --minimal-active: color-mix(in srgb, var(--sw-accent) 11%, transparent);
+  --minimal-edge: color-mix(in srgb, var(--sw-field-border) 50%, transparent);
+  --minimal-lift: 0 .35rem 1.25rem var(--atlas-control-shadow);
+}
+.atlas-minimal :is(button, .sw-button):where(:not(.sw-primary)) {
+  color: var(--sw-ink);
+  background: transparent;
+  border-color: transparent;
+  font-weight: 500;
+}
+.atlas-minimal :is(button, .sw-button):where(:not(.sw-primary, :disabled, [aria-pressed=true], [aria-current=true], .atlas-regions button, [aria-selected=true] button)):hover {
+  background-color: var(--minimal-fill);
+}
+.atlas-minimal :is(.atlas-views, .atlas-fine) button[aria-pressed=true],
+.atlas-minimal :is(.atlas-hold, .atlas-lock)[aria-pressed=true] {
+  color: var(--sw-accent);
+  background: var(--minimal-active);
+  font-weight: 650;
+}
+.atlas-minimal .atlas-hold { background: var(--minimal-fill); min-height: 44px; }
+.atlas-minimal .atlas-hold[aria-pressed=true] { background: var(--sw-accent); color: var(--atlas-primary-ink); }
+.atlas-minimal output { color: var(--sw-ink); font-weight: 550; }
+.atlas-minimal .atlas-field-label { font-weight: 550; }
+.atlas-minimal .atlas-field-control :is(input:not([type=range]), select, textarea) {
+  border-color: transparent;
+  border-bottom-color: var(--sw-field-border);
+  border-radius: .35rem .35rem 0 0;
+  background: var(--minimal-fill);
+}
+.atlas-minimal .atlas-field-control :is(input, select, textarea):hover:not(:disabled) {
+  border-color: transparent;
+  border-bottom-color: var(--sw-ink);
+}
+.atlas-minimal .atlas-field-control :is(input, select, textarea)[aria-invalid=true]:not(:disabled) {
+  border-color: var(--atlas-error);
+}
+.atlas-minimal .atlas-number-stepper button { background: transparent; border-color: transparent; }
+.atlas-minimal .atlas-number-stepper button:hover:not(:disabled) { background: var(--minimal-fill); border-color: transparent; }
+.atlas-minimal .atlas-number-stepper input { text-align: center; }
+.atlas-minimal .atlas-scrub-grip { border: 0; color: var(--sw-muted); background: transparent; }
+.atlas-minimal .atlas-range-value .atlas-field-control input { background: transparent; }
+.atlas-minimal input[type=range] { --sw-fill: var(--sw-accent); }
+.atlas-minimal .atlas-choice--segments .atlas-choice-options { padding: 0; gap: .1rem; border: 0; background: transparent; }
+.atlas-minimal .atlas-choice--segments span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  color: var(--sw-muted);
+  font-weight: 500;
+}
+.atlas-minimal .atlas-choice--segments label:hover input:enabled:where(:not(:checked)) + span { background: var(--minimal-fill); }
+.atlas-minimal .atlas-choice--segments input:checked + span {
+  color: var(--sw-accent);
+  background: var(--minimal-active);
+  box-shadow: none;
+  font-weight: 600;
+}
+.atlas-minimal .atlas-toggle--switch input:checked { background: var(--sw-accent); border-color: transparent; }
+.atlas-minimal .atlas-toggle--switch input:checked::before { background: var(--atlas-primary-ink); }
+
+/* Reserve elevation for controls that actually overlap content. */
+.atlas-minimal :is(.atlas-context, .atlas-sheet, .atlas-modal, .atlas-combobox-panel, .atlas-date-calendar) {
+  box-shadow: var(--minimal-lift);
+  border-color: var(--minimal-edge);
+}
+.atlas-minimal .atlas-date-calendar [aria-selected=true] button { background: var(--sw-accent); color: var(--atlas-primary-ink); }
+.atlas-minimal .atlas-xy-pad {
+  border-color: var(--minimal-edge);
+  background:
+    linear-gradient(var(--minimal-edge), var(--minimal-edge)) center / 1px 100% no-repeat,
+    linear-gradient(var(--minimal-edge), var(--minimal-edge)) center / 100% 1px no-repeat,
+    radial-gradient(circle, var(--minimal-edge) 1px, transparent 1.1px) center / 10% 10%, var(--minimal-fill);
+}
+.atlas-minimal .atlas-xy-point { box-shadow: 0 0 0 4px var(--minimal-active); }
+.atlas-minimal .atlas-orbit { border-color: var(--sw-line); background: transparent; }
+.atlas-minimal .atlas-orbit-cube span:first-child { background: var(--sw-ivory); color: var(--sw-ink); }
+.atlas-minimal .atlas-visual-picker label > span { color: var(--sw-muted); background: transparent; border-color: transparent; font-weight: 500; }
+.atlas-minimal .atlas-visual-picker label:hover input:enabled:where(:not(:checked)) + span { background: var(--minimal-fill); }
+.atlas-minimal .atlas-visual-picker input:checked + span { color: var(--sw-accent); background: var(--minimal-active); }
+.atlas-minimal .atlas-regions button { background: transparent; }
+.atlas-minimal .atlas-regions button::before { background: var(--atlas-panel); box-shadow: 0 0 0 1px var(--sw-muted); }
+.atlas-minimal .atlas-regions button[aria-pressed=true]::before { width: 14px; height: 14px; background: var(--sw-accent); box-shadow: none; }
+.atlas-minimal .atlas-regions button span { box-shadow: none; }
+.atlas-minimal .atlas-measure span { border: none; font-weight: 500; }
+.atlas-minimal .atlas-measure { border-inline-width: 1px; background-size: 100% 1px; }
+
+/* Keep row separators and solid sticky cells for scrolling data. */
+.atlas-minimal :is(.atlas-table-scroll, .atlas-graph, .atlas-graph-readout, .atlas-card, .atlas-card-actions, .atlas-modal-actions) { border: 0; }
+.atlas-minimal :is(.atlas-graph, .atlas-graph-readout) { padding-inline: 0; background: transparent; }
+.atlas-minimal .atlas-graph-readout { padding-block: .25rem; }
+.atlas-minimal .atlas-table tbody tr:nth-child(even) > * { background: var(--sw-white); }
+.atlas-minimal .atlas-card { background: var(--minimal-fill); }
+.atlas-minimal .atlas-card-actions { padding-block-start: 0; }
+.atlas-minimal .atlas-card .atlas-field-control :is(input:not([type=range]), textarea, select) { background: var(--atlas-panel); }
+.atlas-minimal .atlas-viewer .av-tools button { background: transparent; color: #f3ede6; border-color: transparent; }
+.atlas-minimal .atlas-viewer .av-tools button:hover:not(:disabled) { background: #36424c; }
+
+@media (pointer: coarse) {
+  .atlas-minimal .atlas-choice--segments span { min-height: 44px; }
+}
+@media (forced-colors: active) {
+  .atlas-minimal :is(button, .sw-button, .atlas-xy-pad, .atlas-xy-point) { border: 1px solid ButtonText; }
+  .atlas-minimal button[aria-pressed=true], .atlas-minimal .atlas-visual-picker input:checked + span { outline: 2px solid Highlight; }
+}

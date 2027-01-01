@@ -1,0 +1,11 @@
+# Scepter UI
+
+Scepter UI owns reusable web controls, typography, themes, and the browser toolbox for Scepter Atlas and Scepter Nutrition. Consumers own product navigation, layout, domain state, data access, and feature-specific UI compositions.
+
+## Source and review workflow
+
+- Follow the [Scepter Assets working conventions](https://github.com/Grantjjscott/Scepter-Assets) for source ownership, provenance, review, and release. Use its [brand guidelines](https://github.com/Grantjjscott/Scepter-Assets/blob/main/guidelines-and-processes/scepter-brand-guidelines.md) for official artwork, colors, and typography. Record the upstream revision and applicable notices for imported assets. Leave brand originals in their owning repository.
+- Fetch the integration ref and inspect the worktree before branching. Use a task branch and stage focused changes. Keep shared component source in `public/` and use synthetic examples in `public/explorer/`. Keep app data, account state, private artwork, and generated review outputs outside the package.
+- Add or update a toolbox specimen for reusable interaction changes. Review light and dark modes, the standard and minimal variants, and applicable accent colors at desktop and phone widths. Check native semantics, keyboard and touch input, and focus return after dismissal. Record the checked consumer paths and any gaps in the review.
+- Run `npm ci`, `npm run check`, and `npm pack --dry-run`. GitHub Actions runs the same checks. Use `npm start` and open `/toolbox.html` for interactive review. Verify the exact package revision in both apps before promoting it.
+- Version interface changes with semantic versioning. Record the source SHA, package version, exact consumer pins, and verification for each release. Keep working previews distinct from approved consumer releases. Push review branches within the authorized scope and obtain approval before production promotion or deployment.

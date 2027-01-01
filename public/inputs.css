@@ -1,0 +1,227 @@
+.atlas-field {
+  display: grid;
+  gap: .45rem;
+  min-width: 0;
+}
+
+.atlas-field-label {
+  color: var(--sw-ink);
+  font-size: .84rem;
+  font-weight: 650;
+}
+
+.atlas-field-control textarea { font: inherit; resize: vertical; }
+.sw-theme textarea:focus-visible { outline: 3px solid var(--sw-gold); outline-offset: 3px; }
+.atlas-field-control { position: relative; min-width: 0; }
+
+.sw-theme .atlas-field-control :is(input:not([type="range"]), textarea, select) {
+  width: 100%;
+  border: 1px solid var(--sw-field-border);
+  border-radius: var(--sw-radius);
+  background: var(--sw-white);
+  color: var(--sw-ink);
+  min-height: 2.85rem;
+  padding: .56rem .78rem;
+}
+
+.sw-theme .atlas-field-control :is(input, select):hover:not(:disabled) { border-color: var(--sw-gold); }
+.atlas-field-control input::placeholder { color: var(--sw-muted); opacity: 1; }
+.sw-theme .atlas-field-control input[aria-invalid="true"] { border-color: var(--atlas-error, var(--sw-oxblood)); }
+.sw-theme .atlas-field-control:has(.atlas-field-unit) input { padding-inline-end: 3.15rem; }
+.atlas-field-control:has(.atlas-field-unit) input[type="number"] { appearance: textfield; }
+.atlas-field-control:has(.atlas-field-unit) input[type="number"]::-webkit-inner-spin-button { appearance: none; }
+
+.atlas-field-unit {
+  position: absolute;
+  inset-inline-end: .8rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  color: var(--sw-muted);
+  font-size: .78rem;
+  pointer-events: none;
+}
+
+.atlas-field-feedback { margin: 0; color: var(--sw-muted); font-size: .77rem; }
+.atlas-field:has([aria-invalid="true"]) .atlas-field-feedback { color: var(--atlas-error, var(--sw-oxblood)); }
+.atlas-number-stepper { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .35rem; }
+.atlas-number-entry { position: relative; min-width: 0; }
+.sw-theme .atlas-number-stepper input[type="number"] { appearance: textfield; font-variant-numeric: tabular-nums; }
+.atlas-number-stepper input[type="number"]::-webkit-inner-spin-button { appearance: none; }
+.sw-theme .atlas-number-stepper button {
+  width: 2.85rem;
+  min-height: 2.85rem;
+  padding: 0;
+  border-color: var(--sw-field-border);
+  background: var(--sw-tint);
+  color: var(--sw-accent);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.sw-theme .atlas-number-stepper button:hover:not(:disabled) { border-color: var(--sw-gold); background: var(--sw-ivory); }
+.atlas-range { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.atlas-range > input { grid-column: 1 / -1; }
+.atlas-range output { font-size: .84rem; }
+.atlas-range-value { width: 5.5rem; }
+.atlas-range-value .atlas-field-label { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.sw-theme .atlas-range-value .atlas-field-control input {
+  min-height: 2.75rem;
+  padding-block: .35rem;
+  text-align: end;
+  font-size: .84rem;
+  font-variant-numeric: tabular-nums;
+}
+.sw-theme .atlas-range-value .atlas-field-control:has(.atlas-field-unit) input { padding-inline-end: 2.1rem; }
+
+.atlas-toggle {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.8rem;
+  cursor: pointer;
+}
+
+.atlas-toggle:has(input:disabled) { opacity: .55; cursor: default; }
+.sw-theme .atlas-toggle input:disabled { opacity: 1; }
+.atlas-toggle-label { font-size: .9rem; }
+.atlas-toggle--switch { justify-content: space-between; }
+.atlas-toggle--switch .atlas-toggle-label { order: -1; }
+
+.sw-theme .atlas-toggle--switch input {
+  appearance: none;
+  width: 2.65rem;
+  height: 1.5rem;
+  margin: 0;
+  border: 1px solid var(--sw-field-border);
+  border-radius: 1rem;
+  background: var(--sw-ivory);
+  cursor: inherit;
+}
+
+.sw-theme .atlas-toggle--switch input:checked { background: var(--sw-oxblood); border-color: var(--sw-oxblood); }
+.atlas-toggle--switch input::before {
+  content: '';
+  display: block;
+  width: 1.02rem;
+  height: 1.02rem;
+  margin: .175rem;
+  border-radius: 50%;
+  background: var(--atlas-switch-knob, var(--sw-white));
+  box-shadow: 0 0 0 1px var(--atlas-control-shadow, #12182020);
+}
+.atlas-toggle--switch input:checked::before { transform: translateX(1.15rem); }
+
+.atlas-choice { min-inline-size: 0; padding: 0; margin: 0; border: 0; }
+.atlas-choice legend { margin-bottom: .5rem; padding: 0; }
+.atlas-choice-options { display: grid; gap: .45rem; }
+.atlas-choice label { display: flex; align-items: center; gap: .5rem; min-height: 2.4rem; cursor: pointer; }
+.atlas-choice input[type="radio"] { accent-color: var(--sw-oxblood); }
+.atlas-choice:disabled { opacity: .55; }
+.atlas-choice:disabled label { cursor: default; }
+.atlas-choice--segments .atlas-choice-options {
+  display: flex;
+  width: fit-content;
+  flex-wrap: wrap;
+  gap: .18rem;
+  padding: .18rem;
+  border: 1px solid var(--sw-line);
+  border-radius: .45rem;
+  background: var(--sw-tint);
+}
+
+.atlas-choice--segments label { position: relative; min-height: 0; }
+.atlas-choice--segments input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.atlas-choice--segments span { padding: .5rem .8rem; border-radius: .29rem; font-size: .81rem; }
+.atlas-choice--segments input:checked + span { background: var(--sw-white); color: var(--sw-oxblood); font-weight: 650; box-shadow: 0 1px 3px var(--atlas-control-shadow, #1218201a); }
+.atlas-choice--segments input:focus-visible + span { outline: 2px solid var(--sw-gold); outline-offset: 1px; }
+
+.sw-theme .atlas-combobox .atlas-field-control input { padding-inline-end: 2.9rem; }
+.sw-theme .atlas-combobox-trigger {
+  position: absolute;
+  inset: 1px 1px 1px auto;
+  width: 2.6rem;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sw-muted);
+}
+.atlas-combobox-trigger::before {
+  content: '';
+  width: .45rem;
+  height: .45rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.12rem) rotate(45deg);
+}
+.atlas-combobox:has([aria-expanded="true"]) .atlas-combobox-trigger::before {
+  transform: translateY(.12rem) rotate(225deg);
+}
+.atlas-combobox-panel {
+  padding: .25rem;
+  border: 1px solid var(--sw-line);
+  border-radius: var(--sw-radius);
+  background: var(--sw-white);
+  box-shadow: 0 .35rem 1rem var(--atlas-shadow, #38281610);
+}
+.atlas-combobox-panel [role="listbox"] {
+  max-height: min(20.5rem, 44vh);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sw-field-border) transparent;
+}
+.atlas-combobox-group {
+  padding: .4rem .65rem .28rem;
+  color: var(--sw-muted);
+  font-size: .66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .065em;
+}
+.atlas-combobox-option {
+  position: relative;
+  display: grid;
+  gap: .1rem;
+  padding: .44rem 1.85rem .44rem .65rem;
+  border-radius: .26rem;
+  cursor: pointer;
+}
+.atlas-combobox-option[aria-selected="true"] { background: var(--sw-ivory); }
+.atlas-combobox-option:hover { background: var(--sw-tint); }
+.atlas-combobox-option[aria-selected="true"]:hover { background: var(--sw-ivory); }
+.atlas-combobox-option-label { font-size: .84rem; font-weight: 650; }
+.atlas-combobox-option-description, .atlas-combobox-empty { color: var(--sw-muted); font-size: .76rem; }
+.atlas-combobox-option[data-committed="true"]::after {
+  position: absolute;
+  inset: .5rem .7rem auto auto;
+  content: '✓';
+  color: var(--sw-oxblood);
+  font-size: .85rem;
+  font-weight: 750;
+}
+.atlas-combobox-empty { margin: 0; padding: .7rem .65rem; }
+.atlas-combobox-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem .65rem;
+  margin-block-start: .25rem;
+  padding: .3rem .38rem .1rem;
+  border-block-start: 1px solid var(--sw-line);
+  color: var(--sw-muted);
+  font-size: .73rem;
+  font-variant-numeric: tabular-nums;
+}
+.atlas-combobox-pager-actions { display: flex; flex-wrap: wrap; gap: .15rem; margin-inline-start: auto; }
+.sw-theme .atlas-combobox-pager button { min-height: 2rem; padding: .26rem .37rem; border-color: transparent; font-size: .74rem; }
+
+@media (pointer: coarse) {
+  .sw-theme .atlas-combobox-pager button { min-height: 2.75rem; }
+}
+
+@media (forced-colors: active) {
+  .sw-theme .atlas-toggle--switch input { appearance: auto; width: 1.075rem; height: 1.075rem; }
+  .atlas-toggle--switch input::before { content: none; }
+  .atlas-choice--segments input:checked + span { outline: 1px solid Highlight; }
+  .atlas-combobox-option[aria-selected="true"] { outline: 1px solid Highlight; outline-offset: -1px; }
+}

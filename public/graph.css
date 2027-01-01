@@ -1,0 +1,43 @@
+.atlas-graph {
+  --atlas-graph-series-0: #95672a;
+  --atlas-graph-series-1: #596e87;
+  --atlas-graph-series-2: #946071;
+  --atlas-graph-guide: #ad8c63;
+  display: grid;
+  gap: .65rem;
+  margin: 0;
+  min-width: 0;
+  padding: clamp(.8rem, 2.3vw, 1.35rem);
+  border: 1px solid var(--sw-line);
+  border-radius: .55rem;
+  background: var(--atlas-panel, var(--sw-white));
+}
+:root[data-theme="dark"] .atlas-graph {
+  --atlas-graph-series-0: #dfb879;
+  --atlas-graph-series-1: #9cb3c9;
+  --atlas-graph-series-2: #e5a8b4;
+  --atlas-graph-guide: #8a795f;
+}
+.atlas-graph--embedded { padding: 0; border: 0; background: transparent; }
+.atlas-graph--embedded .atlas-graph-header { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.sw-theme .atlas-graph-header h3 { font: 650 1.45rem/1.15 var(--sw-display); }
+.atlas-graph-header p { margin: .35rem 0 0; color: var(--sw-muted); font-size: .82rem; }
+.atlas-graph-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.05rem; margin: 0; padding: 0; list-style: none; color: var(--sw-muted); font-size: .76rem; }
+.atlas-graph-legend li { display: flex; align-items: center; gap: .38rem; }
+.atlas-graph-dot { width: .67rem; height: .67rem; border-radius: .15rem; flex: none; }
+.atlas-graph-color-0 { background: var(--atlas-graph-series-0); }
+.atlas-graph-color-1 { background: var(--atlas-graph-series-1); }
+.atlas-graph-color-2 { background: var(--atlas-graph-series-2); }
+.atlas-graph-plot { height: clamp(12rem, 28vw, 17.5rem); min-width: 0; cursor: crosshair; }
+.atlas-graph-plot canvas { display: block; width: 100%; height: 100%; }
+.atlas-graph-plot:focus-visible { outline: 2px solid var(--sw-gold); outline-offset: 2px; border-radius: var(--sw-radius); }
+.atlas-graph-readout { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .85rem; padding: .65rem .75rem; border: 1px solid var(--sw-line); border-radius: .35rem; background: var(--sw-tint); color: var(--sw-muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.atlas-graph-readout strong { color: var(--sw-ink); }
+.atlas-graph-empty { margin: .5rem 0 0; color: var(--sw-muted); }
+.sw-theme .atlas-graph-data { border-block-end: 0; }
+.atlas-graph-data summary { padding-block: .25rem; color: var(--sw-accent); font-size: .77rem; }
+.atlas-graph-data .atlas-table-scroll { margin-block-start: .45rem; }
+
+@media (forced-colors: active) {
+  .atlas-graph-dot { border: 1px solid CanvasText; }
+}

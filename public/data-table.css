@@ -1,0 +1,27 @@
+.atlas-data-table { display: grid; gap: .7rem; min-width: 0; }
+.atlas-table-toolbar { display: flex; justify-content: flex-end; }
+.atlas-table-toolbar .atlas-field { width: min(100%, 15rem); }
+.sw-theme .atlas-table-toolbar input[type="search"] { min-height: 2.5rem; font-size: .8rem; }
+.atlas-table thead th:has(.atlas-table-sort) { padding-block: 0; }
+.sw-theme .atlas-table-sort {
+  justify-content: flex-start;
+  gap: .35rem;
+  min-height: 2.5rem;
+  padding: .18rem .22rem;
+  margin-inline: -.22rem;
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  white-space: nowrap;
+}
+.atlas-table-sort span { color: var(--sw-muted); }
+.atlas-table th[aria-sort] .atlas-table-sort { color: var(--sw-ink); }
+.atlas-table th[aria-sort] .atlas-table-sort span { color: var(--atlas-selected-ink, var(--sw-oxblood)); }
+.atlas-table-footer { display: flex; justify-content: space-between; align-items: center; gap: .7rem; color: var(--sw-muted); font-size: .77rem; font-variant-numeric: tabular-nums; }
+.atlas-table-pagination { display: flex; gap: .35rem; }
+.sw-theme .atlas-table-pagination button { padding-inline: .65rem; border-color: var(--sw-line); font-size: .78rem; }
+
+@media (pointer: coarse) {
+  .sw-theme .atlas-table-sort { min-height: 2.75rem; }
+}

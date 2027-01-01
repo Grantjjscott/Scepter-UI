@@ -1,0 +1,51 @@
+.atlas-modal {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--sw-line);
+  border-radius: .7rem;
+  background: var(--atlas-panel, var(--sw-white));
+  color: var(--sw-ink);
+  box-shadow: 0 1.35rem 4rem #080b1060;
+}
+.atlas-modal[open] { display: grid; grid-template-rows: auto minmax(0, auto) auto; }
+.atlas-modal::backdrop { background: #101620b3; }
+.atlas-modal-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .6rem;
+  padding: 1.2rem 1.2rem 1rem;
+  grid-row: 1;
+}
+.sw-theme .atlas-modal-header h2 { font: 650 1.65rem/1.12 var(--sw-display); }
+.atlas-modal-header p { margin: .45rem 0 0; color: var(--sw-muted); font-size: .85rem; }
+.sw-theme .atlas-modal-dismiss {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  margin: -.25rem -.25rem 0 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--sw-muted);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.atlas-modal-body { grid-row: 2; overflow: auto; padding: 0 1.2rem 1.15rem; overscroll-behavior: contain; }
+.atlas-modal-actions {
+  grid-row: 3;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .45rem;
+  padding: .8rem 1.2rem;
+  border-block-start: 1px solid var(--sw-line);
+}
+
+@media (max-width: 420px) {
+  .atlas-modal { width: calc(100% - 1rem); max-height: calc(100dvh - 1rem); }
+  .atlas-modal :is(.atlas-modal-header, .atlas-modal-body, .atlas-modal-actions) { padding-inline: .9rem; }
+  .sw-theme .atlas-modal-actions button { min-height: 2.75rem; }
+}

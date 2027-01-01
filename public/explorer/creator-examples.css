@@ -1,0 +1,46 @@
+.creator-tour { display:flex; align-items:center; justify-content:space-between; gap:.4rem; font-size:.8rem; font-variant-numeric:tabular-nums; color:var(--sw-muted); }
+.creator-tour a { display:inline-flex; align-items:center; min-height:44px; color:var(--sw-muted); font-weight:500; text-decoration:none; }
+.creator-tour a:hover { color:var(--sw-accent); }
+.workspace:has(.creator-tour:not([hidden])) { padding-block-start:.4rem; }
+.creator-tour:not([hidden]) ~ .workbench-links .creator-entry { display:none; }
+.specimen-stage:has([data-group="Creator controls"]) { padding:clamp(.75rem,2vw,1.25rem); }
+.specimen[data-group="Creator controls"] { container-type:inline-size; }
+.specimen[data-component="xy-pad"] { width:min(100%,22rem); }
+.specimen[data-component="visual-presets"] { width:min(100%,34rem); }
+.specimen:is([data-component="region-selector"],[data-component="context-toolbar"],[data-component="bottom-sheet"],[data-component="measurement-overlay"]) {
+  width:min(100%,24rem);
+}
+.creator-stack { display:grid; gap:.9rem; min-width:0; }
+.creator-stack > button { justify-self:center; }
+.creator-fields { padding:0; border:0; min-width:0; margin:0; }
+.creator-figure { position:relative; width:min(100%,19rem); aspect-ratio:2/3; margin-inline:auto; }
+.creator-figure > img { display:block; width:100%; height:100%; pointer-events:none; user-select:none; }
+.creator-zones { position:absolute; inset:0; width:100%; height:100%; mask:url('./assets/studio-mannequin.png') center / contain no-repeat; pointer-events:none; fill:transparent; }
+.creator-zones.interactive path { pointer-events:fill; cursor:pointer; }
+@media(hover:hover) {
+  .creator-zones.interactive g:hover { fill:var(--sw-gold); fill-opacity:.35; }
+}
+.creator-figure .creator-zones g.selected { fill:var(--sw-accent); fill-opacity:.6; }
+.creator-figure + .atlas-choice { justify-self:center; }
+.creator-sheet-view { position:relative; border-radius:.75rem; overflow:hidden; background:var(--sw-ivory); min-height:25rem; padding:1rem 0 4.2rem; }
+.creator-sheet-view .creator-figure { max-width:14rem; }
+.creator-compare { display:grid; justify-items:center; gap:.7rem; color:var(--sw-ink); font-size:.84rem; }
+.creator-compare svg { height:14rem; }
+@container(max-width:19rem) {
+  .creator-figure .atlas-measure span { font-size:.7rem; padding:.2rem .3rem; }
+  .creator-figure .atlas-regions button span { font-size:.67rem; padding:.3rem; }
+  .creator-figure .atlas-context { padding:.25rem .6rem .65rem; }
+  .creator-figure .atlas-context-heading { margin-bottom:0; }
+  .creator-stack .atlas-choice--segments span, .creator-sheet-view .atlas-choice--segments span { padding-inline:.55rem; }
+}
+@container(max-width:16rem) {
+  .creator-figure .atlas-measure span { white-space:pre-line; width:4.65rem; }
+  .creator-figure .atlas-regions button span { white-space:normal; min-width:3.1rem; }
+  .creator-figure .atlas-regions button[data-side=left] span { right:74%; }
+  .creator-figure .atlas-regions button[data-side=right] span { left:74%; }
+}
+@media(max-width:480px) {
+  .specimen[data-group="Creator controls"] .atlas-visual-picker:not(.atlas-base-shapes *) .atlas-choice-options { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .specimen[data-group="Creator controls"] .atlas-visual-picker:not(.atlas-base-shapes *) label > span { font-size:.7rem; }
+  .specimen[data-group="Creator controls"] .atlas-visual-picker:not(.atlas-base-shapes *) svg { height:7rem; }
+}

@@ -1,0 +1,28 @@
+.atlas-carousel { display: grid; gap: .8rem; min-width: 0; }
+.atlas-carousel-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .55rem 1rem; }
+.sw-theme .atlas-carousel-header h3 { font: 650 1.3rem/1.17 var(--sw-display); }
+.atlas-carousel-controls { display: flex; align-items: center; gap: .35rem; }
+.atlas-carousel-count { margin-inline-end: .25rem; color: var(--sw-muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.sw-theme .atlas-carousel-controls button {
+  min-height: 2.75rem;
+  padding: .4rem .6rem;
+  gap: .35rem;
+  border-color: var(--sw-field-border);
+  font-size: .78rem;
+  white-space: nowrap;
+}
+.atlas-carousel-controls button span { font-size: .93rem; line-height: 1; }
+.atlas-carousel-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(86%, var(--atlas-carousel-card-width, 17.5rem));
+  gap: .7rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sw-field-border) transparent;
+  padding-block-end: .45rem;
+}
+.atlas-carousel-track:focus-visible { outline: 2px solid var(--sw-gold); outline-offset: 3px; border-radius: var(--sw-radius); }
+.atlas-carousel-slide { display: grid; min-width: 0; scroll-snap-align: start; }

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scepter UI Toolbox</title>
+  <script src="./theme.js" data-theme-storage="scepter-ui-toolbox-theme"></script>
+  <link rel="stylesheet" href="./scepter.css">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./inputs.css">
+  <link rel="stylesheet" href="./creator-controls.css">
+  <link rel="stylesheet" href="./date-field.css">
+  <link rel="stylesheet" href="./table.css">
+  <link rel="stylesheet" href="./data-table.css">
+  <link rel="stylesheet" href="./card.css">
+  <link rel="stylesheet" href="./carousel.css">
+  <link rel="stylesheet" href="./graph.css">
+  <link rel="stylesheet" href="./modal.css">
+  <link rel="stylesheet" href="./minimal.css">
+  <link rel="stylesheet" href="./accent-picker.css">
+  <link rel="stylesheet" href="./explorer/workbench.css">
+  <link rel="stylesheet" href="./explorer/creator-examples.css">
+  <script type="module" src="./explorer/start.mjs"></script>
+</head>
+<body class="sw-theme atlas-minimal workbench">
+  <header class="workbench-header">
+    <div class="workbench-identity">
+      <span class="wordmark">Scepter UI</span>
+      <span class="workbench-name">Component explorer</span>
+    </div>
+    <div class="workbench-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Dark mode">
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Dark mode</span>
+      </button>
+      <button type="button" id="minimal-toggle" aria-pressed="true">Minimal controls</button>
+      <button class="toolbox-trigger" id="toolbox-trigger" type="button" aria-controls="toolbox" aria-expanded="false">
+        <span class="drawer-icon" aria-hidden="true"></span> Toolbox
+      </button>
+    </div>
+  </header>
+
+  <div class="workbench-layout" id="workbench-layout">
+    <main class="workspace" id="workspace">
+      <section class="specimen-card" aria-labelledby="component-title">
+        <header class="specimen-header">
+          <div>
+            <p class="component-group" id="component-group"></p>
+            <h1 id="component-title"></h1>
+            <p class="component-description" id="component-description"></p>
+          </div>
+          <div id="state-picker"></div>
+        </header>
+        <div class="specimen-stage">
+          <div class="specimen" id="specimen"></div>
+        </div>
+        <footer class="specimen-footer">
+          <div class="specimen-value"><span>Current value</span> <span class="value-readout" id="current-value"></span></div>
+          <button class="quiet-button" id="reset-preview" type="button">Reset preview</button>
+        </footer>
+      </section>
+      <details class="usage">
+        <summary>Usage</summary>
+        <p id="usage-note"></p>
+        <pre><code id="usage-code"></code></pre>
+      </details>
+      <nav class="workbench-links" aria-label="Related previews">
+        <a class="creator-entry" href="?component=xy-pad">Review creator controls →</a>
+      </nav>
+    </main>
+
+    <aside class="toolbox" id="toolbox" aria-labelledby="toolbox-title" hidden>
+      <header class="toolbox-header">
+        <h2 id="toolbox-title">Toolbox</h2>
+        <button class="icon-button" type="button" id="toolbox-close" aria-label="Close toolbox">&times;</button>
+      </header>
+      <div class="toolbox-search">
+        <span class="search-icon" aria-hidden="true"></span>
+        <div id="component-search"></div>
+      </div>
+      <nav class="toolbox-list" id="toolbox-list" aria-label="Components"></nav>
+    </aside>
+  </div>
+</body>
+</html>

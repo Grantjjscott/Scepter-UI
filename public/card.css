@@ -1,0 +1,24 @@
+.atlas-card {
+  --atlas-card-padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--sw-line);
+  border-radius: .55rem;
+  background: var(--atlas-panel, var(--sw-white));
+}
+.atlas-card--compact { --atlas-card-padding: .8rem; }
+.atlas-card :is(.atlas-card-header, .atlas-card-body, .atlas-card-actions) { padding-inline: var(--atlas-card-padding); }
+.atlas-card-header { padding-block-start: var(--atlas-card-padding); }
+.sw-theme .atlas-card-title { margin: 0; color: var(--sw-ink); font: 650 1.3rem/1.17 var(--sw-display); }
+.atlas-card-description { margin: .35rem 0 0; color: var(--sw-muted); font-size: .78rem; }
+.atlas-card-body { padding-block: var(--atlas-card-padding); }
+.atlas-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem .75rem;
+  padding-block: .75rem;
+  margin-block-start: auto;
+  border-block-start: 1px solid var(--sw-line);
+}
